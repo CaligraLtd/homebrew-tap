@@ -28,13 +28,41 @@ cask "google-chrome-linux" do
   # the 3D emoji font as an outline font without colour. Homebrew's
   # fontconfig uses the same cache format and reads `~/.cache/fontconfig`
   # too, so it trusts those files and stops matching that font for emoji.
-  # Chrome's cache goes to a directory of its own instead.
+  # Mirror `/etc/fonts/fonts.conf` without the shared `~/.cache/fontconfig`
+  # cachedir and with an absolute `/etc/fonts/conf.d` include so Chrome never
+  # reads poisoned shared caches and Homebrew child processes keep system rules.
   fonts_conf = <<~XML
     <?xml version="1.0"?>
     <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
     <fontconfig>
+      <dir>/usr/share/fonts</dir>
+      <dir>/usr/local/share/fonts</dir>
+      <dir prefix="xdg">fonts</dir>
+      <dir>~/.fonts</dir>
+      <match target="pattern">
+        <test qual="any" name="family"><string>mono</string></test>
+        <edit name="family" mode="assign" binding="same"><string>monospace</string></edit>
+      </match>
+      <match target="pattern">
+        <test qual="any" name="family"><string>sans serif</string></test>
+        <edit name="family" mode="assign" binding="same"><string>sans-serif</string></edit>
+      </match>
+      <match target="pattern">
+        <test qual="any" name="family"><string>sans</string></test>
+        <edit name="family" mode="assign" binding="same"><string>sans-serif</string></edit>
+      </match>
+      <match target="pattern">
+        <test qual="any" name="family"><string>system ui</string></test>
+        <edit name="family" mode="assign" binding="same"><string>system-ui</string></edit>
+      </match>
+      <include ignore_missing="yes">/etc/fonts/conf.d</include>
       <cachedir prefix="xdg">google-chrome/fontconfig</cachedir>
-      <include ignore_missing="yes">/etc/fonts/fonts.conf</include>
+      <cachedir>/usr/lib/fontconfig/cache</cachedir>
+      <config>
+        <rescan>
+          <int>30</int>
+        </rescan>
+      </config>
     </fontconfig>
   XML
 
@@ -126,7 +154,19 @@ cask "google-chrome-linux" do
         # `fonts.conf` existed is still in the shared directory.
         cache="${XDG_CACHE_HOME:-$HOME/.cache}"
         [ -d "$cache/google-chrome/fontconfig" ] || rm -f "$cache"/fontconfig/*.cache-12
-        export FONTCONFIG_FILE="${FONTCONFIG_FILE:-$HERE/fonts.conf}"
+        if [ -x /usr/bin/workbench-refresh-fontconfig ]; then
+          /usr/bin/workbench-refresh-fontconfig --check-chrome >/dev/null 2>&1 || true
+        fi
+        case "${FONTCONFIG_FILE:-}" in
+          ""|/etc/fonts/fonts.conf|*/etc/fonts/fonts.conf) FONTCONFIG_FILE= ;;
+        esac
+        if [ -z "${FONTCONFIG_FILE:-}" ] || [ ! -f "$FONTCONFIG_FILE" ]; then
+          if [ -f /usr/share/caligra/google-chrome-fonts.conf ]; then
+            export FONTCONFIG_FILE=/usr/share/caligra/google-chrome-fonts.conf
+          else
+            export FONTCONFIG_FILE="$HERE/fonts.conf"
+          fi
+        fi
       BASH
       launcher_script.sub!('exec -a "$0"', "#{patch_block}exec -a \"$0\"")
       File.write(launcher, launcher_script)
@@ -218,7 +258,19 @@ cask "google-chrome-linux" do
         # `fonts.conf` existed is still in the shared directory.
         cache="${XDG_CACHE_HOME:-$HOME/.cache}"
         [ -d "$cache/google-chrome/fontconfig" ] || rm -f "$cache"/fontconfig/*.cache-12
-        export FONTCONFIG_FILE="${FONTCONFIG_FILE:-$HERE/fonts.conf}"
+        if [ -x /usr/bin/workbench-refresh-fontconfig ]; then
+          /usr/bin/workbench-refresh-fontconfig --check-chrome >/dev/null 2>&1 || true
+        fi
+        case "${FONTCONFIG_FILE:-}" in
+          ""|/etc/fonts/fonts.conf|*/etc/fonts/fonts.conf) FONTCONFIG_FILE= ;;
+        esac
+        if [ -z "${FONTCONFIG_FILE:-}" ] || [ ! -f "$FONTCONFIG_FILE" ]; then
+          if [ -f /usr/share/caligra/google-chrome-fonts.conf ]; then
+            export FONTCONFIG_FILE=/usr/share/caligra/google-chrome-fonts.conf
+          else
+            export FONTCONFIG_FILE="$HERE/fonts.conf"
+          fi
+        fi
         exec -a "$0"
       BASH
 
