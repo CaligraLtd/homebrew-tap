@@ -157,6 +157,9 @@ cask "google-chrome-linux" do
         if [ -x /usr/bin/workbench-refresh-fontconfig ]; then
           /usr/bin/workbench-refresh-fontconfig --check-chrome >/dev/null 2>&1 || true
         fi
+        case "${FONTCONFIG_FILE:-}" in
+          ""|/etc/fonts/fonts.conf|*/etc/fonts/fonts.conf) FONTCONFIG_FILE= ;;
+        esac
         if [ -z "${FONTCONFIG_FILE:-}" ] || [ ! -f "$FONTCONFIG_FILE" ]; then
           if [ -f /usr/share/caligra/google-chrome-fonts.conf ]; then
             export FONTCONFIG_FILE=/usr/share/caligra/google-chrome-fonts.conf
@@ -258,6 +261,9 @@ cask "google-chrome-linux" do
         if [ -x /usr/bin/workbench-refresh-fontconfig ]; then
           /usr/bin/workbench-refresh-fontconfig --check-chrome >/dev/null 2>&1 || true
         fi
+        case "${FONTCONFIG_FILE:-}" in
+          ""|/etc/fonts/fonts.conf|*/etc/fonts/fonts.conf) FONTCONFIG_FILE= ;;
+        esac
         if [ -z "${FONTCONFIG_FILE:-}" ] || [ ! -f "$FONTCONFIG_FILE" ]; then
           if [ -f /usr/share/caligra/google-chrome-fonts.conf ]; then
             export FONTCONFIG_FILE=/usr/share/caligra/google-chrome-fonts.conf
