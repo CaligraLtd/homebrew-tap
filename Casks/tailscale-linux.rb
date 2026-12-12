@@ -1,9 +1,9 @@
 cask "tailscale-linux" do
   arch arm: "arm64", intel: "amd64"
 
-  version "1.106.4"
-  sha256 arm64_linux:  "60f9338104b1fef6cb1a9bfc2343ada46af245f31ec725851df267b8fa4d987d",
-         x86_64_linux: "b2ed0c7b6109669d690ceef57e9112a0fc24f45c5cafacdc2ae999a91d1050f1"
+  version "1.106.5"
+  sha256 arm64_linux:  "1b73d75f98f3cbc86783b6a8354e1c1935946b025703311cf3dee2ba473b0c14",
+         x86_64_linux: "260dac5f494b7cac5f15afcf52231295e225d7d4200d3cee5af8ba53bc6ccf60"
 
   url "https://pkgs.tailscale.com/stable/tailscale_#{version}_#{arch}.tgz"
   name "Tailscale"
