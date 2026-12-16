@@ -3,9 +3,9 @@ cask "visual-studio-code-linux" do
   arch arm: "arm64", intel: "x64"
   os linux: "linux"
 
-  version "1.150.0"
-  sha256 arm64_linux:  "5aba3c2d13be3700f0b69e33468d63b9be8eccd1e23b5b7d4dcb3162389b1858",
-         x86_64_linux: "eec9b2fef7f202ea964c29f4ad27a0925f5980e4b9932207a6555cd875661105"
+  version "1.151.0"
+  sha256 arm64_linux:  "e41f406aa7294882294dc1a91f2e52fb0882e56f632a12e8c5c64fe00ee8cfda",
+         x86_64_linux: "ce460d23c1e556c9f14030c19fbd056ca0224f1028c05b8833fcd9933472eac2"
 
   url "https://update.code.visualstudio.com/#{version}/#{os}-#{arch}/stable"
   name "Microsoft Visual Studio Code"
