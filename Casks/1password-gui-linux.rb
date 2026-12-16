@@ -6,9 +6,9 @@ cask "1password-gui-linux" do
   arch arm: "aarch64", intel: "x86_64"
   os linux: "linux"
 
-  version "8.12.48"
-  sha256 arm64_linux:  "e5f637d13990a2d5f2abb755d872d425124f261988401fdd5299be3ad8716d9e",
-         x86_64_linux: "d4a132eaa1aa1dde6d8137ccbe54f3a779bf53caa73508827e34b889d036c8e2"
+  version "8.12.50"
+  sha256 arm64_linux:  "95dc0cca19394233bb3bcae51e9081f1c7fec7c7998742da8acc829cae06e95c",
+         x86_64_linux: "d39d87831d254da417a82d490721df63ce6e61609c2cc56c99ca8c9eb714626f"
 
   arch_suffix =
     case arch
