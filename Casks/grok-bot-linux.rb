@@ -2,9 +2,9 @@ cask "grok-bot-linux" do
   arch arm: "arm64", intel: "amd64"
   os linux: "linux"
 
-  version "1.11.3"
-  sha256 arm64_linux:  "944cf363d5006d9180efb35f78ad993d9cd29eef70d41fe925e301f977637209",
-         x86_64_linux: "3273d8139d69ec5c19155323a4e46f214cd34dfa1f6a1ac1f0428b29752aefda"
+  version "1.12.1"
+  sha256 arm64_linux:  "72b06cdbc26dfa642939395642f0dbaef843566655386a0ef40e6d18bcf5c5cc",
+         x86_64_linux: "412f95bd0eb21f42869e26eeb2bd25f16fc202a6a767ea5251d096b5ced20709"
 
   # The .deb, not the AppImage: run as an AppImage, Grok Bot rewrites its
   # .desktop file on every launch and turns its own updater back on.
