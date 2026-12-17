@@ -1,9 +1,9 @@
 cask "zed-linux" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "1.32.0"
-  sha256 arm64_linux:  "5d173bfe96b879093257d32e0aaa0d4c80911cb9ac553626a10f151d1eae1372",
-         x86_64_linux: "ce164b3f1f92cc947379c6c1dad359d0d7ac05fe1439a5ef387f4ddbc2a8221c"
+  version "1.33.0"
+  sha256 arm64_linux:  "c5070589df922cdad12f247d2da66229a79baf648961171fcf6bd4e5b463158f",
+         x86_64_linux: "6faf1458d6b77315b9db8d1e5d2ce8d38bf0b0ed31b70d546abc040760da3eba"
 
   url "https://github.com/zed-industries/zed/releases/download/v#{version}/zed-linux-#{arch}.tar.gz"
   name "Zed"
