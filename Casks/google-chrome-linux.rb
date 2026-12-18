@@ -4,9 +4,9 @@ cask "google-chrome-linux" do
   arch arm: "aarch64", intel: "x86_64"
   os linux: "linux"
 
-  version "159.0.8154.107"
-  sha256 arm64_linux:  "4695f51a92b812803b70651bdb365cace8fa42021bcf67ee833ec6ee2be984fa",
-         x86_64_linux: "31117563c1b24aef18bd27bc1b274d416927c58dc6e8527a902ff5861c95753b"
+  version "159.0.8154.112"
+  sha256 arm64_linux:  "e31a4e838afc0c24fdfced53c3489c4e0e798b3e9e70235ae88cecfcf0daec18",
+         x86_64_linux: "0bcf3999f80ae2a4760ee0e8f520522256e1a9be1f64954609771d77b7e53acb"
 
   url "https://dl.google.com/linux/chrome/rpm/stable/#{arch}/google-chrome-stable-#{version}-1.#{arch}.rpm"
   name "Google Chrome"
