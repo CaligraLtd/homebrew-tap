@@ -1,8 +1,8 @@
 cask "signal-desktop-linux" do
   os linux: "linux"
 
-  version "8.39.1"
-  sha256 "d522d27b153bb5d3f81cce01ac83a2fee5162a0c5d2c34a8c26aa3462ae7e587"
+  version "8.39.3"
+  sha256 "83b99e062dc5259871dacd692a069c8f426822845981dab10d0540e0bc32d2a1"
 
   # Signal ships Linux only as an amd64 .deb from its apt repo.
   # The stable pool path is `pool/s/signal-desktop/`; beta lives
