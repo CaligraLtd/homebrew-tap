@@ -1,8 +1,8 @@
 cask "zoom-linux" do
   os linux: "linux"
 
-  version "7.2.5.6661"
-  sha256 "2659f4afa8eee31357aed88dcb2f5596983e3e2d19d38f25d0cde6b96474a186"
+  version "7.3.0.7643"
+  sha256 "779fb6503f6552ec5229ed875662f186abdeb15a4a74042cd6ec5d7a6956f7ca"
 
   url "https://cdn.zoom.us/prod/#{version}/zoom_x86_64.rpm"
   name "Zoom Workplace"
