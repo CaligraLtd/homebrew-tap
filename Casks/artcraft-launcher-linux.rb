@@ -2,9 +2,9 @@ cask "artcraft-launcher-linux" do
   arch arm: "aarch64", intel: "x86_64"
   os linux: "linux"
 
-  version "0.21.2"
-  sha256 arm64_linux:  "dd20b66f30c84b23e9664a4cdc370d361b57384358209100feafd0e453918fb9",
-         x86_64_linux: "7a3a96f8b9a17823f7de0a1d4e352f5648402c0378ef13d0633b7a5c96b2fc56"
+  version "0.21.3"
+  sha256 arm64_linux:  "04400877c2d720b8431f9ebaf423631fda50d5742a1cc592b80ef9338c0d8eb7",
+         x86_64_linux: "fd4ef8babfbea0683ef65f4a0f89958dd1fac2f86df0a8c7c3d3fc20b0439520"
 
   # The AppImage, not the tarball: run as an AppImage, the launcher installs
   # suite apps as AppImages too. Run any other way, it picks the .rpm and calls
