@@ -1,9 +1,9 @@
 cask "warp-linux" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.2026.12.16.08.18.stable_00"
-  sha256 arm64_linux:  "fcf045bde4519fde5fafdf8a43fb64f39950f682b51a8591fca538e6c191c9a3",
-         x86_64_linux: "929b1b224c34af380a6dcdb8bb36159e2092208cb0f53d6b4ff77582cde96beb"
+  version "0.2026.12.30.08.15.stable_01"
+  sha256 arm64_linux:  "0082c208d492cb1d694ffae72c66a02aecbc99e8593213ca3124edaa5bdae76b",
+         x86_64_linux: "97f88ba98871933b5b0acffa11c4e0d93a7bc26ea28b7d0966c66ba05e59a7ee"
 
   url "https://releases.warp.dev/stable/v#{version}/warp-terminal-v#{version}-1.#{arch}.rpm"
   name "Warp"
