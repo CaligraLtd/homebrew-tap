@@ -115,7 +115,7 @@ cask "google-chrome-linux" do
             "browser"        => {
               "custom_chrome_frame" => false,
               "theme"               => {
-                "is_grayscale" => true,
+                "is_grayscale2" => true,
               },
               "window_placement"    => {
                 "bottom"    => 940,
@@ -148,7 +148,7 @@ cask "google-chrome-linux" do
         for prefs in "$HOME/.config/google-chrome"/*/Preferences; do
           [ -f "$prefs" ] || continue
           tmp="${prefs}.tmp"
-          jq '.browser.custom_chrome_frame = false | .browser.theme.is_grayscale = true' "$prefs" > "$tmp" 2>/dev/null && mv "$tmp" "$prefs"
+          jq '.browser.custom_chrome_frame = false' "$prefs" > "$tmp" 2>/dev/null && mv "$tmp" "$prefs"
         done
         # Until Chrome has its own font cache, the one it wrote before
         # `fonts.conf` existed is still in the shared directory.
@@ -194,7 +194,7 @@ cask "google-chrome-linux" do
           "browser": {
             "custom_chrome_frame": false,
             "theme": {
-              "is_grayscale": true
+              "is_grayscale2": true
             },
             "window_placement": {
               "bottom": 940,
@@ -252,7 +252,7 @@ cask "google-chrome-linux" do
         for prefs in "$HOME/.config/google-chrome"/*/Preferences; do
           [ -f "$prefs" ] || continue
           tmp="${prefs}.tmp"
-          jq '.browser.custom_chrome_frame = false | .browser.theme.is_grayscale = true' "$prefs" > "$tmp" 2>/dev/null && mv "$tmp" "$prefs"
+          jq '.browser.custom_chrome_frame = false' "$prefs" > "$tmp" 2>/dev/null && mv "$tmp" "$prefs"
         done
         # Until Chrome has its own font cache, the one it wrote before
         # `fonts.conf` existed is still in the shared directory.
